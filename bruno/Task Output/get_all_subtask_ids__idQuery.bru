@@ -1,0 +1,25 @@
+meta {
+  name: get_all_subtask_ids__idQuery
+  type: graphql
+  seq: 1
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query taskIdFromDisplayID($task_display_id: Int!){
+      task(where: {display_id: {_eq: $task_display_id}}){
+          id
+      }
+  }
+}
+
+body:graphql:vars {
+  {
+    "task_display_id": 0
+  }
+}

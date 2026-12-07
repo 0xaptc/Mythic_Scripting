@@ -1,0 +1,28 @@
+meta {
+  name: update_tag_type
+  type: graphql
+  seq: 14
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation createNewTagType($id: Int!, $color: String!, $description: String!, $name: String!) {
+    update_tagtype_by_pk(pk_columns: {id: $id}, _set: {color: $color, description: $description, name: $name}) {
+      id
+    }
+  }
+}
+
+body:graphql:vars {
+  {
+    "id": 0,
+    "color": "",
+    "description": "",
+    "name": ""
+  }
+}

@@ -1,0 +1,42 @@
+meta {
+  name: create_operation
+  type: graphql
+  seq: 3
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation newOperationMutation($name: String){
+          createOperation(name: $name){
+              ...create_operation_fragment
+          }
+      }
+      fragment create_operation_fragment on createOperationOutput {
+      status
+      error
+      operation{
+          name
+          id
+          admin {
+              id
+              username
+          }
+      }
+  }
+}
+
+body:graphql:vars {
+  {
+    "name": ""
+  }
+}
+
+docs {
+  Create a new operation within Mythic (the account creating the operation will automatically be the operation lead).
+  The default attributes returned are outlined in graphql_queries.create_operation_fragment. These can be overridden with the custom_retun_attributes.
+}

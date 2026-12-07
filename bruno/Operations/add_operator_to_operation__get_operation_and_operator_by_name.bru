@@ -1,0 +1,41 @@
+meta {
+  name: add_operator_to_operation__get_operation_and_operator_by_name
+  type: graphql
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query getOperationAndOperator($operation_name: String!, $operator_username: String!){
+      operation(where: {name: {_eq: $operation_name}}){
+          id
+          operatoroperations(where: {operator: {username: {_eq: $operator_username}}}) {
+              view_mode
+              id
+          }
+      }
+      operator(where: {username: {_eq: $operator_username}}){
+          id
+      }
+  }
+}
+
+body:graphql:vars {
+  {
+    "operation_name": "",
+    "operator_username": ""
+  }
+}
+
+docs {
+  Add the specified operator to the specified operation. This will raise Exceptions if the operator/operation cannot be found or if the user is already added.
+  If you want to adjust the lead of an operation, use the `update_operation` function.
+  view_mode can either be "operator", "spectator", "lead" depending on the level of access you want to provide to the new operator in the operation.
+  You must be authenticating as the lead of the operation or as a global admin to perform this sort of update.
+  The default return values can be found at graphql_queries.add_operator_to_operation_fragment, but can be overridden with the custom_return_attributes.
+}

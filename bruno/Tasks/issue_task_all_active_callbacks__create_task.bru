@@ -1,0 +1,52 @@
+meta {
+  name: issue_task_all_active_callbacks__create_task
+  type: graphql
+  seq: 6
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation createTasking($callback_id: Int!, $command: String!, $params: String!, $files: [String], $token_id: Int, $tasking_location: String, $original_params: String, $parameter_group_name: String, $is_interactive_task: Boolean, $interactive_task_type: Int, $parent_task_id: Int, $payload_type: String) {
+      createTask(callback_id: $callback_id, command: $command, params: $params, files: $files, token_id: $token_id, tasking_location: $tasking_location, original_params: $original_params, parameter_group_name: $parameter_group_name, is_interactive_task: $is_interactive_task, interactive_task_type: $interactive_task_type, parent_task_id: $parent_task_id, payload_type: $payload_type) {
+          status
+          id
+          display_id
+          error
+      }
+  }
+}
+
+body:graphql:vars {
+  {
+    "callback_id": 0,
+    "command": "",
+    "params": "",
+    "files": [],
+    "token_id": 0,
+    "tasking_location": "",
+    "original_params": "",
+    "parameter_group_name": "",
+    "is_interactive_task": false,
+    "interactive_task_type": 0,
+    "parent_task_id": 0,
+    "payload_type": ""
+  }
+}
+
+docs {
+  Create a new task within Mythic for all currently active callbacks.
+  If you have files that you need to upload and leverage as part of your tasking, use the `register_file` function to get back a file_id.
+  For each task created, you'll get a dictionary with:
+  {
+      "status": either "success" or "error",
+      "error": empty if this was successful, otherwise it'll have an error message,
+      "id": null if the task wasn't created, otherwise the new ID for your task,
+      "callback_id": the id of the callback this was issued to
+  }
+  The callback_id piece is added in manually by this function so that you can track which callbacks actually created tasks or not
+}

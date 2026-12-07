@@ -1,0 +1,28 @@
+meta {
+  name: get_tag_type
+  type: graphql
+  seq: 12
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query getTagType($name: String!) {
+    tagtype(where: {name: {_eq: $name}}) {
+      id
+      name
+      color
+      description
+    }
+  }
+}
+
+body:graphql:vars {
+  {
+    "name": ""
+  }
+}

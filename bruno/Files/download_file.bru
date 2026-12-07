@@ -1,0 +1,15 @@
+meta {
+  name: download_file
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{base_url}}/direct/download/{{file_uuid}}
+  body: none
+  auth: inherit
+}
+
+docs {
+  Download a file from Mythic by its agent_file_id UUID.
+}

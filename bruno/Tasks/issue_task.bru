@@ -1,0 +1,49 @@
+meta {
+  name: issue_task
+  type: graphql
+  seq: 4
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation createTasking($callback_id: Int!, $command: String!, $params: String!, $files: [String], $token_id: Int, $tasking_location: String, $original_params: String, $parameter_group_name: String, $is_interactive_task: Boolean, $interactive_task_type: Int, $parent_task_id: Int, $payload_type: String) {
+      createTask(callback_id: $callback_id, command: $command, params: $params, files: $files, token_id: $token_id, tasking_location: $tasking_location, original_params: $original_params, parameter_group_name: $parameter_group_name, is_interactive_task: $is_interactive_task, interactive_task_type: $interactive_task_type, parent_task_id: $parent_task_id, payload_type: $payload_type) {
+          status
+          id
+          display_id
+          error
+      }
+  }
+}
+
+body:graphql:vars {
+  {
+    "callback_id": 0,
+    "command": "",
+    "params": "",
+    "files": [],
+    "token_id": 0,
+    "tasking_location": "",
+    "original_params": "",
+    "parameter_group_name": "",
+    "is_interactive_task": false,
+    "interactive_task_type": 0,
+    "parent_task_id": 0,
+    "payload_type": ""
+  }
+}
+
+docs {
+  Create a new task within Mythic for a specific callback.
+  `return_on_status` indicates if this command should return immediately, mythic_classes.MythicStatus.Preprocessing, or wait for a certain status before returning.
+      This can be helpful if you want ot make sure a task is completed before continuing
+  If you have files that you need to upload and leverage as part of your tasking, use the `register_file` function to get back a file_id.
+      Then supply those file ids in the `file_ids` array AND as their appropriate
+  If you return immediately from this task, you'll get a dictionary with a status, error, and id field for your new task.
+  If you return on another status, you can use your own custom attributes or use the defaults outlined in graphql_queries.task_fragment.
+}

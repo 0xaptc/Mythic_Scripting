@@ -1,0 +1,63 @@
+meta {
+  name: get_payload_by_uuid
+  type: graphql
+  seq: 5
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query PayloadInfoQuery($payload_uuid: String!){
+          payload(where: {uuid: {_eq: $payload_uuid}}){
+              ...payload_data_fragment
+          }
+      }
+      fragment payload_data_fragment on payload {
+    build_message
+    build_phase
+    build_stderr
+    callback_alert
+    creation_time
+    id
+    operator {
+      id
+      username
+    }
+    uuid
+    description
+    deleted
+    auto_generated
+    payloadtype {
+      id
+      name
+    }
+    filemetum {
+      agent_file_id
+      filename_utf8
+      id
+    }
+    payloadc2profiles {
+      c2profile {
+        running
+        name
+        is_p2p
+        container_running
+      }
+    }
+  }
+}
+
+body:graphql:vars {
+  {
+    "payload_uuid": ""
+  }
+}
+
+docs {
+  Get information about the specified payload.
+  The default parameters returned can be found at graphql_queries.payload_data_fragment, but can be modified with the custom_return_attributes
+}

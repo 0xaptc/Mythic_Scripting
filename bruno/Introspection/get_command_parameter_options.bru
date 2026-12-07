@@ -1,0 +1,42 @@
+meta {
+  name: get_command_parameter_options
+  type: graphql
+  seq: 1
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query filenameFileMetaUploadQuery($command_name: String!, $payload_type_name: String!) {
+      commandparameters(where: {command: {cmd: {_eq: $command_name}, payloadtype: {name: {_eq: $payload_type_name}}}}) {
+          choice_filter_by_command_attributes
+          choices
+          choices_are_all_commands
+          choices_are_loaded_commands
+          cli_name
+          default_value
+          dynamic_query_function
+          name
+          parameter_group_name
+          required
+          supported_agent_build_parameters
+          supported_agents
+          type
+          ui_position
+      }
+      command(where: {cmd: {_eq: $command_name}, payloadtype: {name: {_eq: $payload_type_name}}}) {
+          id
+      }
+  }
+}
+
+body:graphql:vars {
+  {
+    "command_name": "",
+    "payload_type_name": ""
+  }
+}

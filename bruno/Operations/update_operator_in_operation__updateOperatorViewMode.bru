@@ -1,0 +1,38 @@
+meta {
+  name: update_operator_in_operation__updateOperatorViewMode
+  type: graphql
+  seq: 12
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation updateOperatorViewMode($operation_id: Int!, $view_mode_operators: [Int], $view_mode_spectators: [Int]) {
+          updateOperatorOperation(operation_id: $operation_id, view_mode_operators: $view_mode_operators, view_mode_spectators: $view_mode_spectators) {
+              ...update_operator_in_operation_fragment
+          }
+      }
+      fragment update_operator_in_operation_fragment on updateOperatorOperation{
+      status
+      error
+  }
+}
+
+body:graphql:vars {
+  {
+    "operation_id": 0,
+    "view_mode_operators": [],
+    "view_mode_spectators": []
+  }
+}
+
+docs {
+  Updates the specified operator in the specified operation. This will raise Exceptions if the operator/operation cannot be found or if the user isn't part of the operation already.
+  If you want to adjust the lead of an operation, use the `update_operation` function.
+  You must be authenticating as the lead of the operation or as a global admin to perform this sort of update.
+  The default return values can be found at graphql_queries.update_operator_in_operation_fragment, but can be overridden with the custom_return_attributes.
+}

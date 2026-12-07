@@ -1,0 +1,37 @@
+meta {
+  name: remove_operator_from_operation__remove_operator_mutation
+  type: graphql
+  seq: 6
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation removeOperators($operation_id: Int!, $remove_users: [Int]) {
+          updateOperatorOperation(operation_id: $operation_id, remove_users: $remove_users) {
+              ...remove_operator_from_operation_fragment
+          }
+      }
+      fragment remove_operator_from_operation_fragment on updateOperatorOperation{
+      status
+      error
+  }
+}
+
+body:graphql:vars {
+  {
+    "operation_id": 0,
+    "remove_users": []
+  }
+}
+
+docs {
+  Removes the specified operator from the specified operation. This will raise Exceptions if the operator/operation cannot be found or if the user isn't part of the operation already.
+  If you want to adjust the lead of an operation, use the `update_operation` function.
+  You must be authenticating as the lead of the operation or as a global admin to perform this sort of update.
+  The default return values can be found at graphql_queries.remove_operator_from_operation_fragment, but can be overridden with the custom_return_attributes.
+}

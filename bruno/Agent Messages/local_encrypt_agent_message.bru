@@ -1,0 +1,27 @@
+meta {
+  name: local_encrypt_agent_message
+  type: graphql
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query getCallbackByAgentID($agent_callback_id: String!) {
+      callback(where: {agent_callback_id: {_eq: $agent_callback_id}}) {
+          crypto_type
+          dec_key_base64
+          enc_key_base64
+      }
+  }
+}
+
+body:graphql:vars {
+  {
+    "agent_callback_id": ""
+  }
+}

@@ -1,0 +1,33 @@
+meta {
+  name: get_unique_compromised_accounts
+  type: graphql
+  seq: 1
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query uniqueAccounts{
+      callback {
+          user
+          host
+          domain
+      }
+      credential {
+          realm
+          account
+      }
+  }
+}
+
+body:graphql:vars {
+  {}
+}
+
+docs {
+  Get all of the user accounts from callbacks and credentials, then return a unique list of those.
+}

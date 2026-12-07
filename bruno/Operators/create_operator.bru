@@ -1,0 +1,47 @@
+meta {
+  name: create_operator
+  type: graphql
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation NewOperator($username: String!, $password: String!, $email: String, $bot: Boolean) {
+          createOperator(input: {password: $password, username: $username, email: $email, bot: $bot}) {
+              ...create_operator_fragment
+          }
+      }
+      fragment create_operator_fragment on OperatorOutput {
+      active
+      creation_time
+      deleted
+      error
+      id
+      last_login
+      status
+      username
+      view_utc_time
+      account_type
+      email
+  }
+}
+
+body:graphql:vars {
+  {
+    "username": "",
+    "password": "",
+    "email": "",
+    "bot": false
+  }
+}
+
+docs {
+  Create a new operator within Mythic with the specified username and password.
+  If you want to then add that operator to an operation, use the add_operator_to_operation function.
+  This returns a dictionary with the information from the graphql_queries.create_operator_fragment.
+}

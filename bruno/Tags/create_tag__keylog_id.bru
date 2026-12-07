@@ -1,0 +1,30 @@
+meta {
+  name: create_tag__keylog_id
+  type: graphql
+  seq: 3
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation createTag($tagtype_id: Int!, $source: String!, $url: String!, $data: jsonb!, $keylog_id: Int!) {
+    insert_tag_one(object: {data: $data, source: $source, tagtype_id: $tagtype_id, url: $url, keylog_id:$keylog_id}) {
+      id
+      keylog_id
+    }
+  }
+}
+
+body:graphql:vars {
+  {
+    "tagtype_id": 0,
+    "source": "",
+    "url": "",
+    "data": {},
+    "keylog_id": 0
+  }
+}

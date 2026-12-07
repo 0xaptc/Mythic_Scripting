@@ -1,0 +1,25 @@
+meta {
+  name: remove_tag
+  type: graphql
+  seq: 13
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation removeTag($tag_id: Int!) {
+      delete_tag_by_pk(id: $tag_id) {
+      id
+      }
+  }
+}
+
+body:graphql:vars {
+  {
+    "tag_id": 0
+  }
+}

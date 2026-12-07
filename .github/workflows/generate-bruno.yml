@@ -1,0 +1,52 @@
+name: Generate Bruno Collection
+
+on:
+  push:
+    branches:
+      - master
+      - main
+    paths:
+      - "mythic/**"
+      - "scripts/generate_bruno.py"
+      - ".github/workflows/generate-bruno.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: generate-bruno-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install graphql-core for query validation
+        run: python -m pip install --upgrade pip graphql-core
+
+      - name: Generate and validate Bruno collection
+        run: python scripts/generate_bruno.py --out bruno --strict-graphql
+
+      - name: Run generator tests
+        run: python -m unittest tests/test_generate_bruno.py
+
+      - name: Commit updated Bruno collection
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bruno/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(bruno): regenerate Mythic API collection [skip ci]"
+            git push
+          else
+            echo "Bruno collection is already up to date."
+          fi

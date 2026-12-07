@@ -1,0 +1,45 @@
+meta {
+  name: get_all_task_output
+  type: graphql
+  seq: 4
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query AllTaskResponses($batch_size: Int!, $offset: Int!){
+          response(order_by: {id: asc}, limit: $batch_size, offset: $offset) {
+              ...task_output_fragment
+          }
+      }
+      fragment task_output_fragment on response {
+      id
+      timestamp
+      response_text
+      task {
+          id
+          display_id
+          status
+          completed
+          agent_task_id
+          command_name
+      }
+  }
+}
+
+body:graphql:vars {
+  {
+    "batch_size": 0,
+    "offset": 0
+  }
+}
+
+docs {
+  Execute a query to get all current responses.
+  The default set of attributes returned in the dictionary can be found at graphql_queries.task_output_fragment.
+  If you want to use your own `custom_return_attributes` string to identify what information you want back, you have to include the `id` and `timestamp` fields, everything else is optional.
+}

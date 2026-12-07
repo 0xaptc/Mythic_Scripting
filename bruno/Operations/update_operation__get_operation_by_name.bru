@@ -1,0 +1,38 @@
+meta {
+  name: update_operation__get_operation_by_name
+  type: graphql
+  seq: 8
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query getOperationByName($operation_name: String!){
+      operation(where: {name: {_eq: $operation_name}}){
+          id
+          channel
+          name
+          complete
+          deleted
+          webhook
+          admin {
+              id
+              username
+          }
+      }
+  }
+}
+
+body:graphql:vars {
+  {
+    "operation_name": ""
+  }
+}
+
+docs {
+  This function updates various aspects about the named operation. You must be either the lead of the operation or a global admin to edit this information.
+}

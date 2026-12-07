@@ -1,0 +1,29 @@
+meta {
+  name: update_operation__get_operator_query
+  type: graphql
+  seq: 9
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query getOperatorByName($username: String!){
+      operator(where: {username: {_eq: $username}}){
+          id
+      }
+  }
+}
+
+body:graphql:vars {
+  {
+    "username": ""
+  }
+}
+
+docs {
+  This function updates various aspects about the named operation. You must be either the lead of the operation or a global admin to edit this information.
+}

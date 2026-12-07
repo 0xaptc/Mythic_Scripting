@@ -1,0 +1,31 @@
+meta {
+  name: login
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base_url}}/auth
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "username": "{{username}}",
+    "password": "{{password}}",
+    "scripting_version": "0.2.8"
+  }
+}
+
+script:post-response {
+  if (res.body && res.body.access_token) {
+    bru.setVar("access_token", res.body.access_token);
+  }
+}
+
+docs {
+  Authenticate with Mythic username/password to obtain a JWT access_token.
+  After logging in, run Auth/login__get_apitokens or Auth/login__create_apitoken
+  to obtain a long-lived API token and store it in your environment's `apitoken` secret.
+}

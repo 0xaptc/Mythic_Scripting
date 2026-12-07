@@ -1,0 +1,27 @@
+meta {
+  name: send_custom_webhook_message
+  type: graphql
+  seq: 1
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation sendMyExternalWebhook($webhook_type: String!, $webhook_data: jsonb!){
+      sendExternalWebhook(webhook_type: $webhook_type, webhook_data: $webhook_data) {
+          status
+          error
+      }
+  }
+}
+
+body:graphql:vars {
+  {
+    "webhook_type": "",
+    "webhook_data": {}
+  }
+}

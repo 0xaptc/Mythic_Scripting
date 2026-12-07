@@ -1,0 +1,37 @@
+meta {
+  name: issue_task_all_active_callbacks__all_active_callbacks_query
+  type: graphql
+  seq: 5
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query allActiveCallbacks{
+      callback(where: {active: {_eq: true}}){
+          id
+          display_id
+      }
+  }
+}
+
+body:graphql:vars {
+  {}
+}
+
+docs {
+  Create a new task within Mythic for all currently active callbacks.
+  If you have files that you need to upload and leverage as part of your tasking, use the `register_file` function to get back a file_id.
+  For each task created, you'll get a dictionary with:
+  {
+      "status": either "success" or "error",
+      "error": empty if this was successful, otherwise it'll have an error message,
+      "id": null if the task wasn't created, otherwise the new ID for your task,
+      "callback_id": the id of the callback this was issued to
+  }
+  The callback_id piece is added in manually by this function so that you can track which callbacks actually created tasks or not
+}

@@ -1,0 +1,28 @@
+meta {
+  name: create_saved_c2_instance__createNewC2Instance
+  type: graphql
+  seq: 1
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation createNewC2Instance($instance_name: String!, $c2_instance: String!, $c2profile_id: Int!){
+    create_c2_instance(c2_instance: $c2_instance, instance_name: $instance_name, c2profile_id: $c2profile_id){
+      status
+      error
+    }
+  }
+}
+
+body:graphql:vars {
+  {
+    "instance_name": "",
+    "c2_instance": "",
+    "c2profile_id": 0
+  }
+}

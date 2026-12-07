@@ -1,0 +1,27 @@
+meta {
+  name: create_tag_type
+  type: graphql
+  seq: 9
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation createNewTagType($color: String!, $description: String!, $name: String!) {
+    insert_tagtype_one(object: {color: $color, description: $description, name: $name}, on_conflict: {constraint: tagtype_name_operation_id_key, update_columns: color}) {
+      id
+    }
+  }
+}
+
+body:graphql:vars {
+  {
+    "color": "",
+    "description": "",
+    "name": ""
+  }
+}

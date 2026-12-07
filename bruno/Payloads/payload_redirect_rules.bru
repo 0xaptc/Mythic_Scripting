@@ -1,0 +1,34 @@
+meta {
+  name: payload_redirect_rules
+  type: graphql
+  seq: 7
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query checkPayloadRedirectRules($uuid: String!){
+      redirect_rules(uuid: $uuid){
+          status
+          error
+          output
+      }
+  }
+}
+
+body:graphql:vars {
+  {
+    "uuid": ""
+  }
+}
+
+docs {
+  Get redirect rules for a payload
+  :param mythic:
+  :param payload_uuid:
+  :return: dict with status, error, and output keys
+}

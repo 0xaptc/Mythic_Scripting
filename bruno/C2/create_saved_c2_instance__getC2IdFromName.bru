@@ -1,0 +1,25 @@
+meta {
+  name: create_saved_c2_instance__getC2IdFromName
+  type: graphql
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query getC2IdFromName($c2_name: String!) {
+    c2profile(where: {name: {_eq: $c2_name}}){
+      id
+    }
+  }
+}
+
+body:graphql:vars {
+  {
+    "c2_name": ""
+  }
+}

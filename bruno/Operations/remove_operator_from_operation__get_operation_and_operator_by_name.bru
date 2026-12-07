@@ -1,0 +1,40 @@
+meta {
+  name: remove_operator_from_operation__get_operation_and_operator_by_name
+  type: graphql
+  seq: 5
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query getOperationAndOperator($operation_name: String!, $operator_username: String!){
+      operation(where: {name: {_eq: $operation_name}}){
+          id
+          operatoroperations(where: {operator: {username: {_eq: $operator_username}}}) {
+              view_mode
+              id
+          }
+      }
+      operator(where: {username: {_eq: $operator_username}}){
+          id
+      }
+  }
+}
+
+body:graphql:vars {
+  {
+    "operation_name": "",
+    "operator_username": ""
+  }
+}
+
+docs {
+  Removes the specified operator from the specified operation. This will raise Exceptions if the operator/operation cannot be found or if the user isn't part of the operation already.
+  If you want to adjust the lead of an operation, use the `update_operation` function.
+  You must be authenticating as the lead of the operation or as a global admin to perform this sort of update.
+  The default return values can be found at graphql_queries.remove_operator_from_operation_fragment, but can be overridden with the custom_return_attributes.
+}

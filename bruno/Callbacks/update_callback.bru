@@ -1,0 +1,40 @@
+meta {
+  name: update_callback
+  type: graphql
+  seq: 3
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation updateCallbackInformation ($callback_display_id: Int!, $active: Boolean, $locked: Boolean, $description: String, $ips: [String], $user: String, $host: String, $os: String, $architecture: String, $extra_info: String, $sleep_info: String, $pid: Int, $process_name: String, $integrity_level: Int, $domain: String){
+      updateCallback(input: {callback_display_id: $callback_display_id, active: $active, locked: $locked, description: $description, ips: $ips, user: $user, host: $host, os: $os, architecture: $architecture, extra_info: $extra_info, sleep_info: $sleep_info, pid: $pid, process_name: $process_name, integrity_level: $integrity_level, domain: $domain}) {
+          status
+          error
+      }
+  }
+}
+
+body:graphql:vars {
+  {
+    "callback_display_id": 0,
+    "active": false,
+    "locked": false,
+    "description": "",
+    "ips": [],
+    "user": "",
+    "host": "",
+    "os": "",
+    "architecture": "",
+    "extra_info": "",
+    "sleep_info": "",
+    "pid": 0,
+    "process_name": "",
+    "integrity_level": 0,
+    "domain": ""
+  }
+}

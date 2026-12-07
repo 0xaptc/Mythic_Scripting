@@ -1,0 +1,38 @@
+meta {
+  name: create_wrapper_payload
+  type: graphql
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation createPayloadMutation($payload: String!) {
+      createPayload(payloadDefinition: $payload) {
+          error
+          status
+          uuid
+      }
+  }
+}
+
+body:graphql:vars {
+  {
+    "payload": ""
+  }
+}
+
+docs {
+  This tasks Mythic to create a new payload based on the supplied parameters. If `return_on_complete` is false, then this will return immediately after issuing the task to Mythic.
+  If `return_on_complete` is true, then this will do a subsequent subscription to wait for the payload container to finish building.
+  build_parameters is a list of dictionaries where each dictionary holds the following information:
+  {
+      "name": "build parameter name", "value": "build parameter value"
+  }
+  The names of the build parameters page can be found on the Payloads page and clicking for "build information".
+  custom_return_attributes only applies when you're using `return_on_complete`. Otherwise, you get a dictionary with status, error, and uuid.
+}

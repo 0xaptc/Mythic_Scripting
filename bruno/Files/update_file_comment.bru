@@ -1,0 +1,33 @@
+meta {
+  name: update_file_comment
+  type: graphql
+  seq: 7
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation updateCommentMutation($file_uuid: String!, $comment: String!){
+      update_filemeta(where: {agent_file_id: {_eq: $file_uuid}}, _set: {comment: $comment}) {
+          returning {
+              id
+              comment
+          }
+      }
+  }
+}
+
+body:graphql:vars {
+  {
+    "file_uuid": "",
+    "comment": ""
+  }
+}
+
+docs {
+  Update a file's comment within Mythic
+}

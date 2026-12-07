@@ -1,0 +1,45 @@
+meta {
+  name: get_operations
+  type: graphql
+  seq: 4
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query getOperations{
+          operation(order_by: {name: asc}) {
+               ...get_operations_fragment
+          }
+      }
+      fragment get_operations_fragment on operation {
+      complete
+      name
+      id
+      admin {
+          username
+          id
+      }
+      operatoroperations {
+          view_mode
+          operator {
+              username
+              id
+          }
+          id
+      }
+  }
+}
+
+body:graphql:vars {
+  {}
+}
+
+docs {
+  Get information about the current operations known to the authenticated user.
+  Default return attributes for each operation can be found at graphql_queries.get_operations_fragment, but can be overridden with custom_return_attributes
+}

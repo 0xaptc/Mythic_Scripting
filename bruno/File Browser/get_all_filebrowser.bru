@@ -1,0 +1,51 @@
+meta {
+  name: get_all_filebrowser
+  type: graphql
+  seq: 1
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query getAllFileBrowserObjects($host: String!, $batch_size: Int!, $offset: Int!){
+          mythictree(limit: $batch_size, offset: $offset, where: {host: {_ilike: $host}, tree_type: {_eq: "file"}}){
+              ...mythictree_fragment
+          }
+      }
+      fragment mythictree_fragment on mythictree {
+      task_id
+      timestamp
+      host
+      comment
+      success
+      deleted
+      tree_type
+      os
+      can_have_children
+      name_text
+      parent_path_text
+      full_path_text
+      metadata
+  }
+}
+
+body:graphql:vars {
+  {
+    "host": "",
+    "batch_size": 0,
+    "offset": 0
+  }
+}
+
+docs {
+  Executes a graphql query to get information about all current filebrowser data.
+  This returns an async iterator, which can be used as:
+      async for item in get_all_filebrowser(...data):
+          print(item) <--- item will always be a dictionary based on the data you're getting back
+  The default set of attributes returned in the dictionary can be found at graphql_queries.filebrowser_fragment.
+  If you want to use your own `custom_return_attributes` string to identify what information you want back, you have to include the `id` and `timestamp` fields, everything else is optional.
+}

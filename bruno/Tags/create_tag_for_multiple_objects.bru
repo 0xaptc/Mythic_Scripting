@@ -1,0 +1,35 @@
+meta {
+  name: create_tag_for_multiple_objects
+  type: graphql
+  seq: 8
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation createTag($tagtype_id: Int!, $source: String!, $url: String!, $data: jsonb!, $credential_id: Int, $filemeta_id: Int, $keylog_id: Int, $mythictree_id: Int, $response_id: Int, $task_id: Int, $taskartifact_id: Int) {
+    insert_tag_one(object: {data: $data, source: $source, tagtype_id: $tagtype_id, url: $url, credential_id: $credential_id, filemeta_id: $filemeta_id, keylog_id: $keylog_id, mythictree_id: $mythictree_id, response_id:$response_id, task_id:$task_id, taskartifact_id: $taskartifact_id }) {
+      id
+    }
+  }
+}
+
+body:graphql:vars {
+  {
+    "tagtype_id": 0,
+    "source": "",
+    "url": "",
+    "data": {},
+    "credential_id": 0,
+    "filemeta_id": 0,
+    "keylog_id": 0,
+    "mythictree_id": 0,
+    "response_id": 0,
+    "task_id": 0,
+    "taskartifact_id": 0
+  }
+}

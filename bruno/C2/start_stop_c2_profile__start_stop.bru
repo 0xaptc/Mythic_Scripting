@@ -1,0 +1,28 @@
+meta {
+  name: start_stop_c2_profile__start_stop
+  type: graphql
+  seq: 4
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation startStopC2Profile($id: Int!, $action: String!){
+      startStopProfile(id: $id, action: $action){
+          status
+          error
+          output
+      }
+  }
+}
+
+body:graphql:vars {
+  {
+    "id": 0,
+    "action": ""
+  }
+}

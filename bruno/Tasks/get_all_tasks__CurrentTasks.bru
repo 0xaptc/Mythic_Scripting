@@ -1,0 +1,54 @@
+meta {
+  name: get_all_tasks__CurrentTasks
+  type: graphql
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query CurrentTasks($callback_display_id: Int){
+              task(where: {callback: {display_id: {_eq: $callback_display_id}}}, order_by: {id: asc}){
+                  ...task_fragment
+              }
+          }
+          fragment task_fragment on task {
+      callback {
+          id
+          display_id
+      }
+      id
+      display_id
+      operator{
+          username
+      }
+      status
+      completed
+      original_params
+      display_params
+      timestamp
+      command_name
+      tasks {
+          id
+      }
+      token {
+          token_id
+      }
+  }
+}
+
+body:graphql:vars {
+  {
+    "callback_display_id": 0
+  }
+}
+
+docs {
+  Executes a graphql query to get all tasks submitted so far (potentially limited to a single callback).
+  The default set of attributes returned in the dictionary can be found at graphql_queries.task_fragment.
+  If you want to use your own `custom_return_attributes` string to identify what information you want back, you have to include the `id` field, everything else is optional.
+}

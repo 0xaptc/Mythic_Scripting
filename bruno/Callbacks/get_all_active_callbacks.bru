@@ -1,0 +1,56 @@
+meta {
+  name: get_all_active_callbacks
+  type: graphql
+  seq: 1
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query CurrentCallbacks{
+          callback(where: {active: {_eq: true}}, order_by: {id: asc}){
+              ...callback_fragment
+          }
+      }
+      fragment callback_fragment on callback {
+      architecture
+      description
+      domain
+      external_ip
+      host
+      id
+      display_id
+      integrity_level
+      ip
+      extra_info
+      sleep_info
+      pid
+      os
+      user
+      agent_callback_id
+      operation_id
+      process_name
+      payload {
+          os
+          payloadtype {
+              name
+          }
+          description
+          uuid
+      }
+  }
+}
+
+body:graphql:vars {
+  {}
+}
+
+docs {
+  Executes a graphql query to get information about all currently active callbacks.
+  The default set of attributes returned in the dictionary can be found at graphql_queries.callback_fragment.
+  If you want to use your own `custom_return_attributes` string to identify what information you want back, you have to include the `id` field, everything else is optional.
+}

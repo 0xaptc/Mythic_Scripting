@@ -1,0 +1,41 @@
+meta {
+  name: update_operation__update_operation_mutation
+  type: graphql
+  seq: 10
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation MyMutation($operation_id: Int!, $channel: String, $complete: Boolean, $name: String, $webhook: String, $deleted: Boolean, $admin_id: Int) {
+      updateOperation(operation_id: $operation_id, channel: $channel, complete: $complete, name: $name, webhook: $webhook, deleted: $deleted, admin_id: $admin_id) {
+          id
+          name
+          complete
+          channel
+          webhook
+          admin_id
+          deleted
+      }
+  }
+}
+
+body:graphql:vars {
+  {
+    "operation_id": 0,
+    "channel": "",
+    "complete": false,
+    "name": "",
+    "webhook": "",
+    "deleted": false,
+    "admin_id": 0
+  }
+}
+
+docs {
+  This function updates various aspects about the named operation. You must be either the lead of the operation or a global admin to edit this information.
+}

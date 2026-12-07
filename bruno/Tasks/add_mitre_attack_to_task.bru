@@ -1,0 +1,32 @@
+meta {
+  name: add_mitre_attack_to_task
+  type: graphql
+  seq: 1
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation MyMutation($task_display_id: Int!,$t_num: String!) {
+      addAttackToTask(task_display_id: $task_display_id, t_num: $t_num) {
+          status
+          error
+      }
+  }
+}
+
+body:graphql:vars {
+  {
+    "task_display_id": 0,
+    "t_num": ""
+  }
+}
+
+docs {
+  Adds the supplied MITRE ATT&CK techniques to the specified task.
+  :return: success or failure in adding the techniques
+}

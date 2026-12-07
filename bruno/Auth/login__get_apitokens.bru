@@ -1,0 +1,33 @@
+meta {
+  name: login__get_apitokens
+  type: graphql
+  seq: 3
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query GetAPITokens($username: String!) {
+      apitokens(where: {active: {_eq: true}, operator: {username: {_eq: $username}}, deleted: {_eq: false}}) {
+          token_value
+          active
+          id
+      }
+  }
+}
+
+body:graphql:vars {
+  {
+    "username": ""
+  }
+}
+
+docs {
+  Create a new Mythic instance based on the connection information and attempt to validate the credentials.
+  If a username and password is provided, this will log into Mythic and fetch/generate an API token to use for subsequent functions.
+  If an api token is provided, this will validate that the api token is valid.
+}

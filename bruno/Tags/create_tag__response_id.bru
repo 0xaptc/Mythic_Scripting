@@ -1,0 +1,30 @@
+meta {
+  name: create_tag__response_id
+  type: graphql
+  seq: 5
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation createTag($tagtype_id: Int!, $source: String!, $url: String!, $data: jsonb!, $response_id: Int!) {
+    insert_tag_one(object: {data: $data, source: $source, tagtype_id: $tagtype_id, url: $url, response_id:$response_id}) {
+      id
+      response_id
+    }
+  }
+}
+
+body:graphql:vars {
+  {
+    "tagtype_id": 0,
+    "source": "",
+    "url": "",
+    "data": {},
+    "response_id": 0
+  }
+}

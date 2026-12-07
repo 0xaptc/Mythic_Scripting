@@ -1,0 +1,28 @@
+meta {
+  name: send_event_log_message
+  type: graphql
+  seq: 1
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation SendEventLog($message: String!, $level: String!, $source: String){
+      createOperationEventLog(level: $level, message: $message, source: $source) {
+          status
+          error
+      }
+  }
+}
+
+body:graphql:vars {
+  {
+    "message": "",
+    "level": "",
+    "source": ""
+  }
+}

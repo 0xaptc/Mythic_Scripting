@@ -1,0 +1,34 @@
+meta {
+  name: payload_check_config
+  type: graphql
+  seq: 6
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query checkPayloadConfig($uuid: String!){
+      config_check(uuid: $uuid){
+          status
+          error
+          output
+      }
+  }
+}
+
+body:graphql:vars {
+  {
+    "uuid": ""
+  }
+}
+
+docs {
+  Check the payload's configuration against C2 profile configurations
+  :param mythic:
+  :param payload_uuid:
+  :return: dict with status, error, and output keys
+}

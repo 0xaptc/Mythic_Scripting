@@ -1,0 +1,27 @@
+meta {
+  name: delete_tag_type
+  type: graphql
+  seq: 10
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation createNewTagType($id: Int!) {
+    deleteTagtype(id: $id) {
+      error
+      status
+      tagtype_id
+    }
+  }
+}
+
+body:graphql:vars {
+  {
+    "id": 0
+  }
+}

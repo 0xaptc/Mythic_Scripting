@@ -14,3 +14,7 @@ clean:
 	rm -rf ./gql.egg-info
 	rm -rf ./dist
 	rm -rf ./build
+
+.PHONY: bruno
+bruno:
+	python3 scripts/generate_bruno.py --out bruno

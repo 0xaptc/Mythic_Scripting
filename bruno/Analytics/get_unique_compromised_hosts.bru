@@ -1,0 +1,36 @@
+meta {
+  name: get_unique_compromised_hosts
+  type: graphql
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query uniqueHosts{
+      callback(distinct_on: host) {
+          host
+      }
+      filemeta(distinct_on: host) {
+          host
+      }
+      mythictree(distinct_on: host) {
+          host
+      }
+      payloadonhost(distinct_on: host) {
+          host
+      }
+  }
+}
+
+body:graphql:vars {
+  {}
+}
+
+docs {
+  Query all callbacks, filebrowser data, and process data in the current operation and get a unique list of hostnames.
+}

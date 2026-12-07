@@ -1,0 +1,32 @@
+meta {
+  name: update_current_operation_for_user
+  type: graphql
+  seq: 7
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation updateCurrentOperationMutation($operator_id: Int!, $operation_id: Int!) {
+      updateCurrentOperation(user_id: $operator_id, operation_id: $operation_id) {
+          status
+          error
+          operation_id
+      }
+  }
+}
+
+body:graphql:vars {
+  {
+    "operator_id": 0,
+    "operation_id": 0
+  }
+}
+
+docs {
+  Sets the specified operation as current for the specified user.
+}

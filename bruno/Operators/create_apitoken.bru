@@ -1,0 +1,37 @@
+meta {
+  name: create_apitoken
+  type: graphql
+  seq: 1
+}
+
+post {
+  url: {{base_url}}/graphql/
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation createAPITokenMutation($operator_id: Int, $name: String){
+      createAPIToken(token_type: "User", operator_id: $operator_id, name: $name){
+          id
+          token_value
+          status
+          error
+          operator_id
+          name
+          created_by
+          token_type
+      }
+  }
+}
+
+body:graphql:vars {
+  {
+    "operator_id": 0,
+    "name": ""
+  }
+}
+
+docs {
+  Create a new API token for the currently logged in user. If there was an issue in creation, this will raise an exception.
+}
